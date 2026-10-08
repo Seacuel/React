@@ -1,0 +1,31 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+h1 {
+  color: #ffffff;
+}
+.graph-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.graph-name {
+  width: 60px;
+}
+
+.graph-background {
+  width: 300px;
+  height: 20px;
+  background-color: #ddd;
+}
+
+.graph-bar {
+  height: 100%;
+  background-color: #4caf50;
+}
