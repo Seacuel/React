@@ -29,10 +29,12 @@ body {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 15px;
+  color: #0f172a;
 }
 
 .point-control h2 {
   margin-top: 0;
+  color: #0f172a;
 }
 
 .point-form {
@@ -56,6 +58,7 @@ body {
   border-radius: 8px;
   font-size: 14px;
   background: white;
+  color: #0f172a;
 }
 
 .point-form select:focus,
@@ -135,10 +138,12 @@ body {
   padding: 25px;
   background: #f8fafc;
   border-radius: 15px;
+  color: black;
 }
 
 .graph-area h2 {
   text-align: center;
+  color: black;
 }
 
 .graph-row {
@@ -172,13 +177,13 @@ body {
   width: 100px;
 }
 
-/* PDF에는 변경 이력의 스타일 코드가 없어 최소한의 스타일을 보완함 */
 .history-area {
   margin-top: 35px;
 }
 
 .history-area h2 {
   text-align: center;
+  color: black;
 }
 
 .history-item {
@@ -189,6 +194,9 @@ body {
   margin-bottom: 8px;
   background: #4a6077;
   border-radius: 8px;
+}
+.user-list-title h2 {
+  color: black;
 }
 
 @media (max-width: 750px) {

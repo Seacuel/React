@@ -26,7 +26,8 @@ function App() {
   if (isLogin !== "true" || role !== "admin") {
     return <Navigate to="/" replace />;
   }
-
+  //map을 이용하여 users 배열에서 point 값만 추출하고
+  //Math.max를 이용하여 최대값을 구함.
   const points = users.map((user) => user.point);
   const maxPoint = Math.max(Math.max.apply(null, points), 1);
 
@@ -69,9 +70,9 @@ function App() {
       return;
     }
 
-    const updatedUsers = users.map((user) =>
-      user.id === userId ? { ...user, point: newPoint } : user,
-    );
+    const updatedUsers = users
+      .map((user) => (user.id === userId ? { ...user, point: newPoint } : user))
+      .sort((a, b) => b.point - a.point);
     setUsers(updatedUsers);
 
     const newHistory = {
@@ -112,23 +113,9 @@ function App() {
         </button>
         <button onClick={handleLogout}>로그아웃</button>
       </div>
-      {showGraph && (
-        <section className="graph-area">
-          <h2>사용자별 포인트 그래프</h2>
-          {users.map((user) => (
-            <div className="graph-row" key={user.id}>
-              <span classNmae="graph-name">{user.name}</span>
-              <div className="graph-background">
-                <div
-                  className="graph-bar"
-                  style={{ width: `${(user.point / maxPoint) * 100}%` }}
-                ></div>
-              </div>
-              <strong>{user.point.toLocaleString()} P</strong>
-            </div>
-          ))}
-        </section>
-      )}
+
+      {showGraph && <PointGraph users={users} maxPoint={maxPoint} />}
+      <PointHistory history={history} />
     </main>
   );
 }

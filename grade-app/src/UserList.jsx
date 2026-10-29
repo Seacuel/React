@@ -2,7 +2,7 @@ import UserItem from "./UserItem.jsx";
 
 function UserList({ users }) {
   return (
-    <section>
+    <section className="user-list-title">
       <h2>사용자 목록</h2>
       {users.map((user) => (
         <UserItem key={user.id} user={user} />
