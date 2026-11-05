@@ -1,160 +1,93 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState, useMemo, useCallback, useContext } from "react";
 import "./App.css";
+import Header from "./Header.jsx";
+import Footer from "./Footer.jsx";
+import StudentList from "./StudentList.jsx";
+import { ThemeContext } from "./ThemeContext.jsx";
+
+const students = [
+  { id: 1, name: "김민수", major: "멀티미디어", score: 85 },
+  { id: 2, name: "이영희", major: "컴퓨터공학", score: 92 },
+  { id: 3, name: "박지훈", major: "전자공학", score: 76 },
+  { id: 4, name: "최유진", major: "경영학과", score: 88 },
+  { id: 5, name: "정현우", major: "멀티미디어", score: 95 },
+  { id: 6, name: "정정환", major: "멀티미디어", score: 87 },
+  { id: 7, name: "엄태환", major: "컴퓨터공학", score: 90 },
+  { id: 8, name: "이주형", major: "전자공학", score: 85 },
+  { id: 9, name: "홍길동", major: "경영학과", score: 73 },
+  { id: 10, name: "민수혁", major: "멀티미디어", score: 84 },
+];
 function App() {
-  const [name, setName] = useState("");
-  const [attendance, setAttdendance] = useState("출석");
-  const [memo, setMemo] = useState("");
-  const [students, setStudents] = useState([]);
-  const [message, setMessage] = useState("");
-  const [currentTime, setCurrentTime] = useState(new Date());
-  const nameInputRef = useRef(null);
+  const [search, setSearch] = useState("");
+  const { theme } = useContext(ThemeContext);
+  const filteredStudents = useMemo(() => {
+    return students.filter(
+      (student) =>
+        student.name.includes(search.name) &&
+        student.major.includes(search.major),
+    );
+  }, [search]);
+  const averageScore = useMemo(() => {
+    if (filteredStudents.length === 0) return 0;
+    const total = filteredStudents.reduce(
+      (sum, student) => sum + student.score,
+      0,
+    );
+    return Math.round(total / filteredStudents.length);
+  }, [filteredStudents]);
+  const clearSearch = useCallback(() => {
+    setSearch("");
+  }, []);
+
+  const [data, setData] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-    return () => {
-      clearInterval(timer);
-    };
+    fetch("../data/data.json")
+      .then((response) => response.json())
+      .then((jsonData) => {
+        setData(jsonData);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error("데이터를 불러오는 중 에러 발생:", error);
+        setLoading(false);
+      });
   }, []);
-  useEffect(() => {
-    if (nameInputRef.current) {
-      nameInputRef.current.focus();
-    }
-  }, []);
-  const addStudent = () => {
-    if (name === "") {
-      setMessage("학생 이름을 입력");
-      nameInputRef.current.focus();
-      return;
-    }
-    const newStudent = {
-      id: Date.now(),
-      name: name,
-      attendance: attendance,
-      memo: memo,
-    };
-    const updatedStudent = students.concat(newStudent);
-    setStudents(updatedStudent);
-    setMessage("학생이 등록되었습니다.");
-    setName("");
-    setAttdendance("출석");
-    setMemo("");
-    nameInputRef.current.focus();
-  };
-  const deleteStudent = (id) => {
-    const updatedStudents = students.filter((student) => student.id !== id);
-    setStudents(updatedStudents);
-    setMessage("학생 정보 삭제됨.");
-  };
-  const clearStudents = () => {
-    setStudents([]);
-    setMessage("전체 학생 목록 초기화");
-    nameInputRef.current.focus();
-  };
-  const presentStudents = students.filter(
-    (student) => student.attendance === "출석",
-  );
-  const lateStudents = students.filter(
-    (student) => student.attendance === "지각",
-  );
-  const absentStudents = students.filter(
-    (student) => student.addStudent === "결석",
-  );
+
+  if (loading) return <div>로딩 중...</div>;
   return (
-    <main className="page">
-      <h1>학생 출석/메모 관리</h1>
-      <section className="time-box">
-        <span>현재시간</span>
-        <strong> {currentTime.toLocaleTimeString()}</strong>
-      </section>
-      <section className="form-box">
-        <h2>학생 등록</h2>
-        <div className="form-group">
-          <label>학생 이름</label>
+    <main className={theme === "light" ? "page light" : "page dark"}>
+      <Header>{}</Header>
+      <section className="search-box">
+        <label>학생 이름 검색</label>
+        <div className="search-row1">
           <input
-            ref={nameInputRef}
             type="text"
             placeholder="학생 이름 입력"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={search.name}
+            onChange={(e) => setSearch({ ...search, name: e.target.value })}
           />
         </div>
-        <div className="form-group">
-          <label>출석 상태</label>
-          <select
-            value={attendance}
-            onChange={(e) => setAttdendance(e.target.value)}
-          >
-            <option value="출석">출석</option>
-            <option value="지각">지각</option>
-            <option value="결석">결석</option>
-          </select>
+        <label>학생 전공 검색</label>
+        <div className="search-row2">
+          <input
+            type="text"
+            placeholder="학생 전공 입력"
+            value={search.major}
+            onChange={(e) => setSearch({ ...search, major: e.target.value })}
+          />
+          <button onClick={clearSearch}>검색 초기화</button>
         </div>
-        <div className="form-group">
-          <label>메모</label>
-          <textarea
-            placeholder="메모입력"
-            value={memo}
-            onChange={(e) => setMemo(e.target.value)}
-          ></textarea>
-        </div>
-        <button className="add-button" onClick={addStudent}>
-          학생추가
-        </button>
-        {message !== "" && <p className="message">{message}</p>}
+        <p className="search-result">
+          검색 결과 {filteredStudents.length}명 / 평균점수 {averageScore}점
+        </p>
       </section>
-      <section className="summary-box">
-        <h2>출석 현황</h2>
-        <div className="summary-list">
-          <div>
-            <span>전체</span>
-            <strong>{students.length}명</strong>
-          </div>
-          <div>
-            <span>출석</span>
-            <strong>{presentStudents.length}명</strong>
-          </div>
-          <div>
-            <span>지각</span>
-            <strong>{lateStudents.length}명</strong>
-          </div>
-          <div>
-            <span>결석</span>
-            <strong>{absentStudents.length}명</strong>
-          </div>
-        </div>
-      </section>
-      <section className="student-box">
-        <div className="student-header">
-          <h2>학생 목록</h2>
-          <button onClick={clearStudents}>전체 초기화</button>
-        </div>
-        {students.length === 0 && (
-          <p className="empty-message">등록된 학생 없음</p>
-        )}
-        {students.map((student) => (
-          <article className="student-card" key={student.id}>
-            <div>
-              <h3>{student.name}</h3>
-              <p>
-                출석상태: {""} {student.attendance}
-              </p>
-              <p>
-                메모: {""}
-                {student.memo === "" ? "없음" : student.memo}
-              </p>
-            </div>
-            <button
-              className="delete-button"
-              onClick={() => deleteStudent(student.id)}
-            >
-              삭제
-            </button>
-          </article>
-        ))}
-      </section>
+      {}
+      <StudentList students={filteredStudents} />
+      <Footer>{}</Footer>
     </main>
   );
 }
+
 export default App;
