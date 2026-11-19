@@ -6,7 +6,7 @@ function Footer() {
   return (
     <footer className="footer">
       <p>
-        &copy; 학생 검색 시스템. <a href="https://cyber.chungwoon.ac.kr">홈</a>
+        &copy;<a href="https://cyber.chungwoon.ac.kr">학생 검색 시스템</a>
       </p>
     </footer>
   );

@@ -21,11 +21,7 @@ function App() {
   const [search, setSearch] = useState("");
   const { theme } = useContext(ThemeContext);
   const filteredStudents = useMemo(() => {
-    return students.filter(
-      (student) =>
-        student.name.includes(search.name) &&
-        student.major.includes(search.major),
-    );
+    return students.filter((student) => student.name.includes(search.name));
   }, [search]);
   const averageScore = useMemo(() => {
     if (filteredStudents.length === 0) return 0;
