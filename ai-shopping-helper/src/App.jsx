@@ -1,66 +1,33 @@
-import { useState } from 'react'
-import './App.css'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import Login from './pages/Login.jsx'
+import UserMain from './pages/UserMain.jsx'
+import Shopping from './pages/Shopping.jsx'
+import History from './pages/History.jsx'
+import MyPage from './pages/MyPage.jsx'
+import Favorites from './pages/Favorites.jsx'
+import Compare from './pages/Compare.jsx'
+import Settings from './pages/Settings.jsx'
+import Help from './pages/Help.jsx'
+import About from './pages/About.jsx'
 
 function App() {
-  const [budget, setBudget] = useState('')
-  const [category, setCategory] = useState('')
-  const [purpose, setPurpose] = useState('')
-  const [preference, setPreference] = useState('')
-  const [answer, setAnswer] = useState('')
-  const recommendProduct = async () => {
-    try {
-      const response = await fetch('http://localhost:3000/api/recommend', {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({budget, category, purpose, preference})
-      })
-      const data = await response.json()
-      if(!response.ok) {
-        setAnswer(data.error)
-        return
-      }
-      setAnswer(data.answer)
-    } catch (error) {
-      console.error(error)
-      setAnswer('서버 연결 중 요류가 발생했습니다.')
-    }
-  }
+  useLocation()
+  const isLogin = localStorage.getItem('isLogin')
+  const role = localStorage.getItem('role')
 
   return (
-    <main className="page">
-      <section className="container">
-        <header className="header">
-          <h1>AI 쇼핑 도우미</h1>
-          <p> 원하는 조건을 입력하면
-            AI가 적합한 상품을 추천합니다.</p>
-        </header>
-        <section className="search-box">
-          <h2>상품 추천 조건</h2>
-          <label>예산</label>  
-          <input type="number" placeholder="예: 100000" value={budget} onChange={(e) => setBudget(e.target.value)} />
-          <label>카테고리</label>
-          <select value={category} onChange={(e) => setCategory(e.target.value)}>
-            <option value="운동화">운동화</option>
-            <option value="가방">가방</option>
-            <option value="노트북">노트북</option>
-            <option value="이어폰">이어폰</option>
-          </select>
-          <label>사용 목적</label>
-          <input type ="text" placeholder="예: 운동, 출퇴근, 공부" value={purpose} onChange={(e) => setPurpose(e.target.value)} />
-          <label>선호 조건</label>
-          <textarea placeholder="예: 가볍고 디자인이 심플한 제품" value={preference} onChange={(e) => setPreference(e.target.value)}></textarea>
-          <button onClick={recommendProduct}>AI 추천받기</button>
-          <section className="result-box">
-            <h2>AI 추천 결과</h2>
-            <p>
-              {
-                answer === '' ? '아직 추천 결과가 없습니다.' : answer
-              }
-            </p>
-          </section>
-        </section>
-      </section>
-    </main>
+    <Routes>
+      <Route path="/" element={<Login />} />
+      <Route path="/user" element={isLogin === 'true' && role === 'user' ? <UserMain /> : <Navigate to="/" />} />
+      <Route path="/shopping" element={isLogin === 'true' ? <Shopping /> : <Navigate to="/" />} />
+      <Route path="/history" element={isLogin === 'true' ? <History /> : <Navigate to="/" />} />
+      <Route path="/mypage" element={isLogin === 'true' ? <MyPage /> : <Navigate to="/" />} />
+      <Route path="/favorites" element={isLogin === 'true' ? <Favorites /> : <Navigate to="/" />} />
+      <Route path="/compare" element={isLogin === 'true' ? <Compare /> : <Navigate to="/" />} />
+      <Route path="/settings" element={isLogin === 'true' ? <Settings /> : <Navigate to="/" />} />
+      <Route path="/help" element={isLogin === 'true' ? <Help /> : <Navigate to="/" />} />
+      <Route path="/about" element={isLogin === 'true' ? <About /> : <Navigate to="/" />} />
+    </Routes>
   )
 }
 
