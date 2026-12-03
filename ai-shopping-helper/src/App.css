@@ -1,0 +1,151 @@
+/* 14차시 관리자 스타일: 기존 App.css 마지막에 추가 */
+.admin-page .admin-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.admin-page .admin-menu button,
+.admin-page .admin-settings-form button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+}
+
+.admin-page .admin-menu button:hover,
+.admin-page .admin-settings-form button:hover {
+  background: #1d4ed8;
+}
+
+.admin-page .admin-menu .logout-button {
+  margin-left: auto;
+  background: #475569;
+}
+
+.admin-page .admin-summary-area,
+.admin-page .admin-stat-area,
+.admin-page .admin-user-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.admin-page .admin-summary-card,
+.admin-page .stat-card,
+.admin-page .user-admin-item,
+.admin-page .admin-history-item {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #dbe3ef;
+  border-left: 4px solid #2563eb;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #1e293b;
+  overflow-wrap: anywhere;
+}
+
+.admin-page .admin-summary-card:nth-child(2),
+.admin-page .stat-card:nth-child(2) {
+  background: #ecfdf5;
+  border-left-color: #16a34a;
+}
+
+.admin-page .admin-summary-card:nth-child(3),
+.admin-page .stat-card:nth-child(3) {
+  background: #f5f3ff;
+  border-left-color: #7c3aed;
+}
+
+.admin-page .stat-card:nth-child(4) {
+  background: #fffbeb;
+  border-left-color: #d97706;
+}
+
+.admin-page .admin-history-item {
+  margin-bottom: 12px;
+}
+
+.admin-page .admin-summary-card h3,
+.admin-page .stat-card h3,
+.admin-page .user-admin-item h3,
+.admin-page .admin-history-item h3 {
+  margin: 0 0 12px;
+}
+
+.admin-page .admin-summary-card p,
+.admin-page .stat-card p {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.admin-page .admin-chart {
+  max-width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.admin-page .bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  width: max-content;
+  min-width: 100%;
+}
+
+.admin-page .bar-row span {
+  flex: 0 0 64px;
+}
+
+.admin-page .bar-row .bar {
+  flex: 0 0 auto;
+  height: 20px;
+  border-radius: 3px;
+  background: #60a5fa;
+}
+
+.admin-page .admin-settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 600px;
+}
+
+.admin-page .admin-settings-form input:not([type="checkbox"]),
+.admin-page .admin-settings-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+}
+
+.admin-page .admin-settings-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.admin-page .admin-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-page .admin-checkbox input {
+  width: auto;
+  margin: 0;
+}
+
+.admin-page [role="alert"] {
+  color: #b91c1c;
+}
